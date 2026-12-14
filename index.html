@@ -1,242 +1,153 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cape Island Taxi — Book a ride (Demo)</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cape Island Taxi — Falmouth, East Falmouth &amp; Woods Hole rides</title>
+<meta name="description" content="Cape Island Taxi: local taxi service in Falmouth, East Falmouth and Woods Hole, MA. Book a ride, add stops, ferry drop-off and pickup for Martha’s Vineyard, and prepaid weekly ride packs.">
+<meta name="theme-color" content="#012555">
+<link rel="canonical" href="https://platinum00001.github.io/cape-island-taxi/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cape Island Taxi"><meta property="og:title" content="Cape Island Taxi — Falmouth &amp; Woods Hole rides">
+<meta property="og:description" content="Book a local taxi, ferry drop-off and pickup for Martha’s Vineyard, and prepaid weekly ride packs.">
+<meta property="og:url" content="https://platinum00001.github.io/cape-island-taxi/"><meta property="og:image" content="https://platinum00001.github.io/cape-island-taxi/assets/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://platinum00001.github.io/cape-island-taxi/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-:root{--bg:#f6f4ef;--card:#ffffff;--line:#e6e1d6;--tx:#14213d;--mu:#5f6b7a;--ac:#f59e0b;--ac2:#d97706;--sky:#e0f2fe;--ok:#16a34a}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff4e0 0%,#f6f4ef 40%,#eef6fb 100%);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;display:flex;flex-direction:column}
-.demo{position:sticky;top:0;z-index:1000;background:#b91c1c;color:#fff;text-align:center;font:700 12px system-ui;padding:6px}
-header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
-.logo{font-weight:800}.logo b{color:var(--ac)}.pts{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px}
-#map{height:38vh;min-height:240px}
-.sheet{background:var(--card);border-radius:20px 20px 0 0;margin-top:-18px;position:relative;z-index:500;padding:18px 16px 30px;flex:1}
-.grab{width:40px;height:4px;background:var(--line);border-radius:4px;margin:0 auto 12px}
-h2{margin:4px 0 12px;font-size:22px}h3{font-size:14px;color:var(--mu);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.05em}
-.field{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px 6px 4px 12px;margin-bottom:8px}
-.field input{flex:1;background:none;border:0;color:var(--tx);font-size:16px;padding:10px 0;min-width:0}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--ok)}.dot.sq{border-radius:2px;background:var(--ac)}
-button{font:inherit;cursor:pointer}.sm{background:var(--line);color:var(--tx);border:0;border-radius:9px;padding:10px;font-size:13px;min-height:40px}
-.btn{width:100%;background:var(--ac);color:#111;border:0;border-radius:14px;padding:16px;font-weight:800;font-size:17px;margin-top:14px;min-height:54px}
-.btn.alt{background:var(--line);color:var(--tx)}
-.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px;gap:4px}.seg button{flex:1;border:0;background:none;color:var(--mu);padding:11px;border-radius:9px;font-weight:600}
-.seg button.on{background:var(--line);color:var(--tx)}
-.ride{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
-.ride.on{border-color:var(--ac)}.ride .p{margin-left:auto;font-weight:800;font-size:18px;text-align:right}.ride small{color:var(--mu);display:block;font-weight:400;font-size:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:var(--bg);color:var(--tx);border-radius:99px;padding:9px 13px;font-size:14px;min-height:40px}
-.chip.on{background:var(--ac);color:#111;border-color:var(--ac);font-weight:700}
-.note{color:var(--mu);font-size:12.5px;line-height:1.45;margin:8px 0}.row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
-.sqp{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;background:var(--bg)}
-#card-container{min-height:0}
-label.ck{display:flex;gap:10px;align-items:center;font-size:14px;margin-top:12px}
-input[type=datetime-local],input[type=text],input[type=tel]{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px;font-size:16px;margin-bottom:8px}
-.steps{list-style:none;padding:0;margin:0}.steps li{padding:10px 0 10px 28px;position:relative;color:var(--mu)}
-.steps li:before{content:"";position:absolute;left:4px;top:14px;width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
-.steps li.done{color:var(--tx)}.steps li.done:before{background:var(--ok);border-color:var(--ok)}
-.eta{display:inline-block;background:var(--ac);color:#111;border-radius:99px;padding:5px 12px;font-weight:800;font-size:13px}
-.drv{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:12px;margin:12px 0}.av{width:46px;height:46px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:22px}
-.hide{display:none}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14213d;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;z-index:2000}
-.lock{position:absolute;inset:0;background:rgba(255,250,240,.9);color:var(--tx);font-weight:600;display:grid;place-items:center;text-align:center;z-index:600;font-size:14px;padding:20px}
-.mapwrap{position:relative}
-.num{background:#fff;color:#111;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font:800 12px system-ui;border:2px solid var(--ac)}
-.hd{display:flex;gap:8px}.faq{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--bg)}.faq summary{padding:13px 14px;font-weight:700;cursor:pointer;list-style:none}.faq summary::after{content:"+";float:right;color:var(--ac)}.faq[open] summary::after{content:"–"}.faq div{padding:0 14px 13px;color:var(--mu);font-size:14px;line-height:1.5}
-.ans{background:var(--bg);border:1px solid var(--ac);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:14px;line-height:1.5}
-.stoprm{background:none;border:0;color:var(--mu);font-size:18px;padding:0 8px}
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TaxiService","name":"Cape Island Taxi","areaServed":["Falmouth, MA","East Falmouth, MA","Woods Hole, MA"],"email":"falmouthmataxi@gmail.com","url":"https://platinum00001.github.io/cape-island-taxi/","image":"https://platinum00001.github.io/cape-island-taxi/assets/og-image.jpg"}</script>
+</head><body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#top" aria-label="Cape Island Taxi home"><img src="assets/icon-192.png" alt="" width="34" height="34"><span>Cape Island <b>Taxi</b></span></a>
+ <nav class="nav" aria-label="Main">
+  <a class="opt" href="#packs">Weekly packs</a><a class="opt" href="#ferry">Ferry</a><a class="opt" href="#pay">Pay online</a>
+  <button class="lnk" id="infoBtn" type="button" onclick="showInfo()">Info &amp; FAQ</button>
+  <a class="cta" href="#book" onclick="goBook()">Book</a>
+ </nav></div></header>
 
-/* Morning theme overrides */
-.demo{background:#fef3c7;color:#92400e;border-bottom:1px solid #fcd34d}
-header{background:linear-gradient(180deg,#fff7e6,#fffdf8);border-bottom:1px solid var(--line);padding:12px 16px}
-.logo{font-size:19px;letter-spacing:-.02em;color:var(--tx)}.logo b{color:var(--ac2)}
-.pts{color:var(--tx);min-height:40px;font-weight:600;box-shadow:0 1px 2px rgba(20,33,61,.06)}
-#infoBtn{background:var(--sky);border-color:#bae6fd;color:#075985}
-.sheet{box-shadow:0 -8px 24px rgba(20,33,61,.08);background:linear-gradient(180deg,#fffaf0 0,#fff 70px)}
-h2{letter-spacing:-.02em;font-size:24px}h3{font-size:12px;font-weight:700}
-.field{background:#fff;box-shadow:0 1px 2px rgba(20,33,61,.05);position:relative;min-height:52px}
-.field:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px rgba(245,158,11,.18)}
-.field input::placeholder{color:#94a3b8}
-#stops .field,.field.dst{margin-left:0}
-.chain{position:relative}.chain:before{content:"";position:absolute;left:16px;top:26px;bottom:26px;width:2px;background:repeating-linear-gradient(var(--line) 0 4px,transparent 4px 8px);z-index:0}
-.chain .field{z-index:1}.dot{flex:none;box-shadow:0 0 0 3px #dcfce7}.dot.sq{box-shadow:0 0 0 3px #fef3c7}
-.sm{background:#f1ede4;color:var(--tx);font-weight:600}
-.btn{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#1f1300;box-shadow:0 6px 16px rgba(245,158,11,.35);letter-spacing:-.01em}
-.btn:active{transform:translateY(1px)}.btn.alt{background:#eef2f7;color:var(--tx);box-shadow:none}
-.seg{background:#f1ede4}.seg button{min-height:44px;font-weight:700}.seg button.on{background:#14213d;color:#fff;box-shadow:0 2px 6px rgba(20,33,61,.2)}
-.ride{background:#fff;border-color:var(--line)}.ride.on{background:#fffbeb;box-shadow:0 4px 14px rgba(245,158,11,.18)}
-.ride .p{font-size:26px;color:var(--tx);letter-spacing:-.02em}
-.av{background:var(--sky)!important}
-.chip{background:#fff}.chip.on{color:#1f1300}
-.sqp,.faq,.drv{background:#fff;box-shadow:0 1px 3px rgba(20,33,61,.06)}
-.ans{background:#fffbeb}
-input[type=datetime-local],input[type=text],input[type=tel],input[type=number]{background:#fff}
-.steps li.done:before{box-shadow:0 0 0 3px #dcfce7}
-.eta{background:var(--sky);color:#075985}
-.num{border-color:var(--ac2);color:#14213d}
-a{color:var(--ac2)}
+<section class="hero" id="top"><div class="wrap">
+ <div class="hero-copy">
+  <h1>Local rides, <em>Woods Hole</em> to East Falmouth.</h1>
+  <p class="lead">Metered Town-tariff taxi service with extra stops, ferry drop-off and pickup for Martha’s Vineyard, and prepaid weekly ride packs for the commute.</p>
+  <div class="pills"><span class="pill">⛴ Woods Hole ferry</span><span class="pill">📍 Falmouth · East Falmouth</span><span class="pill">🗓 Reserve ahead</span></div>
+  <div class="herobtns"><a class="btn gold" href="#book" onclick="goBook()">Book a ride</a><a class="btn ghost" href="#packs">Weekly ride packs</a></div>
+ </div>
 
-/* v3: compact + Woods Hole wash */
-body{background:#f6f4ef}
-body:before{content:"";position:fixed;inset:0;background:url(assets/woods-hole-light.jpg) center 30%/cover no-repeat;opacity:.45;z-index:-1}
-.app{background:rgba(255,253,248,.35)}
-header{padding:8px 14px;background:rgba(255,250,240,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(230,225,214,.7)}
-.logo{font-size:17px}.pts{padding:6px 11px;font-size:13px}
-#map{height:32vh;min-height:210px}
-.sheet{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);padding:10px 14px 22px;margin-top:-14px;border-radius:18px 18px 0 0}
-.grab{margin-bottom:6px;width:36px}
-h2{font-size:21px;margin:2px 0 6px}h3{margin:12px 0 6px;font-size:11px}
-.ferry{display:inline-block;background:var(--sky);color:#075985;font-size:12.5px;font-weight:600;border-radius:99px;padding:6px 11px;margin-bottom:8px}
-.field{min-height:46px;margin-bottom:6px;border-radius:12px}.field input{padding:8px 0;font-size:16px}
-.note{margin:6px 0;font-size:12px}
-.ride{padding:9px 12px;margin-bottom:6px}.ride .p{font-size:15px}.met{color:var(--ac2);font-weight:800}
-.btn{margin-top:10px;min-height:50px;padding:13px}
-.seg button{padding:9px 6px}
-.chips{gap:6px}.chip{padding:8px 12px}
-input[type=datetime-local],input[type=text],input[type=tel]{padding:11px;margin-bottom:6px}
-label.ck{margin-top:8px}
-.wk{margin-top:8px;border:1px solid #fcd34d;background:#fffbeb;border-radius:14px;padding:10px 12px}
-.wkh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.tag{background:var(--ac);color:#1f1300;border-radius:99px;padding:3px 9px;font-size:11.5px;font-weight:800}
-.estc{display:flex;align-items:center;gap:10px;margin:0 0 8px}.estb{background:var(--tx)!important;color:#fff!important}.estv{font-size:22px;font-weight:800;color:var(--tx)}.estv small{font-size:11px;color:var(--mu);font-weight:500}</style></head><body><div class="app">
-<header><div class="logo">Cape Island <b>Taxi</b></div><div class="hd"><button class="pts" id="infoBtn" onclick="showInfo()" aria-label="Taxi info and FAQ">ⓘ Info</button><button class="pts" id="ptsBtn" aria-label="Loyalty points">★ <span id="pts">0</span> pts</button></div></header>
-<div class="mapwrap"><div id="map" aria-label="Map"></div><div id="lock" class="lock hide">🔒 Live driver map unlocks when your driver is ~5 minutes away</div></div>
-<main class="sheet">
-<div class="grab"></div>
-<!-- BOOK -->
-<section id="vBook">
-<h2>Where to?</h2>
-<div class="ferry">⛴️ Woods Hole ferry drop-off &amp; pickup for Martha’s Vineyard</div>
-<div class="seg" role="tablist"><button id="mNow" class="on" onclick="setMode('now')">Ride now</button><button id="mLater" onclick="setMode('later')">Reserve</button><button id="mWeek" onclick="setMode('week')">Weekly</button></div>
-<div id="weekBox" class="hide wk"><div class="wkh"><b>Weekly work rides</b><span class="tag">Prepaid only · 10% off</span></div><div class="chips" id="wkN"><button class="chip" data-n="3">3 rides</button><button class="chip on" data-n="5">5 rides</button><button class="chip" data-n="10">10 rides</button></div><label class="note" for="wkStart">Week starting &amp; daily pickup time</label><input type="datetime-local" id="wkStart"><p class="note">Same pickup → destination each ride. Company prepaid weekly plan: 10% off metered fares <b>only when the pack is prepaid</b>. Pay-per-ride (cash or card later) is billed on the regular meter.</p><button class="sm" id="wkPay" onclick="wkPrepay()">💳 Prepay weekly pack (demo)</button> <span id="wkTag" class="note"></span></div>
-<div id="laterBox" class="hide" style="margin-top:8px"><label class="note" for="when">Pickup date & time</label><input type="datetime-local" id="when"></div>
-<div class="chain" style="margin-top:12px">
-<div class="field"><span class="dot"></span><input id="pick" aria-label="Pickup address" placeholder="Pickup (Falmouth / East Falmouth)"><button class="sm" onclick="gpsPick()">📍 My location</button></div>
-<div id="stops"></div>
-<button class="sm" id="addStop" onclick="addStop()" style="margin-bottom:8px">＋ Add stop</button>
-<div class="field"><span class="dot sq"></span><input id="drop" aria-label="Destination" placeholder="Destination"><button class="sm" onclick="findDrop()">Find</button><button class="sm" onclick="gpsDrop()" title="Use GPS as drop">📍</button></div>
-</div><div><div class="field"><span style="color:var(--mu);font-size:13px">Distance mi</span><input id="mi" type="number" step="0.1" min="0" aria-label="Trip miles" placeholder="auto from map" oninput="calc()"></div>
-</div>
-<p class="note">Falmouth, East Falmouth &amp; Woods Hole. Up to 3 stops — the meter runs straight through.</p>
-<h3>Choose a ride</h3>
-<div class="ride on" id="rStd" onclick="pickRide('std')" role="button" tabindex="0"><div class="av">🚕</div><div><b>Standard Taxi</b><small>Up to 4 riders · 2-car local fleet</small></div><div class="p"><span class="met">Metered</span><small>town meter</small></div></div>
-<div class="estc"><button class="sm estb" onclick="getEst()">🧮 Get estimate</button><span id="estOut" class="estv"></span></div>
-<div class="ride" id="rWav" onclick="pickRide('wav')" role="button" tabindex="0"><div class="av">♿</div><div><b>Accessible request</b><small>Adds a wheelchair note for dispatch</small></div><div class="p"><small>request note</small></div></div>
-<h3>Rider discount eligibility</h3>
-<div class="chips" id="disc">
-<button class="chip" data-k="Senior (60+)">Senior (60+)</button><button class="chip" data-k="Disability">Disability</button><button class="chip" data-k="Veteran">Veteran</button><button class="chip" data-k="Wheelchair accessible needed">Wheelchair needed</button></div>
-<p class="note">Flags go to dispatch. Present your card to the driver for the Town 25% discount.</p>
-<h3>Confirm by</h3>
-<div class="seg"><button id="cText" class="on" onclick="setConf('Text')">💬 Text</button><button id="cCall" onclick="setConf('Call')">📞 Call</button></div>
-<input type="text" id="name" aria-label="Your name" placeholder="Your name" style="margin-top:10px"><input type="tel" id="phone" aria-label="Phone" placeholder="Mobile number">
-<label class="ck"><input type="checkbox" id="sms"> Text me ride updates (msg & data rates may apply)</label>
-<button class="btn" id="goBtn" onclick="book()"><span id="goTxt">Request ride</span></button>
-</section>
-<!-- INFO -->
-<section id="vInfo" class="hide">
-<h2>Ask Cape Island Taxi</h2>
-<p class="note">Tap a question:</p>
-<div class="chips" id="qa"></div><div id="ans" class="ans hide" role="status"></div>
-<h3>Fares — Town of Falmouth tariff</h3>
-<details class="faq" open><summary>How fares work</summary><div>All rides use the Town of Falmouth metered tariff approved by the Select Board. Tap <b>Get estimate</b> on the booking screen for a quick price — your final fare is by the meter (time, waiting and trunk items can add to it).</div></details>
-<details class="faq"><summary>Senior & disability discount</summary><div>The Town tariff provides a <b>25% discount</b> for holders of a Council on Aging senior card, MassRehab card, or MCB card. Present your card to the driver for the Town 25% discount; estimate shown is the full meter rate.</div></details>
-<details class="faq"><summary>Out of town</summary><div>Trips leaving Falmouth are on the regular meter. No flat rates are permitted.</div></details>
-<h3>Service</h3>
-<details class="faq"><summary>Area & hours</summary><div>Falmouth & East Falmouth (demo), including the Woods Hole ferry terminal. Falmouth taxicab companies must operate 24/7 under town rules.</div></details>
-<details class="faq"><summary>Ferries & Martha’s Vineyard</summary><div>We drop off at the Woods Hole ferry terminal (Steamship Authority) for Martha’s Vineyard trips, and pick up arriving passengers at the ferry. Reserve ahead for a specific boat.</div></details>
-<details class="faq"><summary>Weekly work rides (prepaid)</summary><div>Book 3, 5 or 10 rides a week on the same route. A company prepaid weekly plan gets 10% off metered fares (sample offer) — <b>only when prepaid</b>. Rides paid one at a time are on the regular meter. This is a company offer, not a Town tariff.</div></details>
-<details class="faq"><summary>Extra stops</summary><div>Yes — tap “＋ Add stop” (up to 3). The fare continues on the meter through each stop; there is no separate stop fee.</div></details>
-<details class="faq"><summary>Live map</summary><div>The live driver map unlocks about 5 minutes before pickup.</div></details>
-<details class="faq"><summary>Payment & updates</summary><div>Choose cash or card. Card readers are planned. Opt in to SMS trip updates (demo).</div></details>
-<h3>Contact (sample)</h3>
-<div class="sqp"><div class="row"><span>Email</span><a style="color:var(--ac)" href="mailto:falmouthmataxi@gmail.com">falmouthmataxi@gmail.com</a></div><div class="row"><span>Phone</span><span>(508) 555-0199 (placeholder)</span></div><div class="row"><span>Location</span><span>Falmouth, MA</span></div></div>
-<p class="note" style="font-size:11px">Soft launch — sample site.</p>
-<button class="btn" id="infoBack" onclick="hideInfo()">Book a ride</button>
-</section>
-<!-- TRIP -->
-<section id="vTrip" class="hide">
-<div style="display:flex;justify-content:space-between;align-items:center"><h2 id="tTitle">Request received</h2><span class="eta" id="eta">ETA —</span></div>
-<div class="drv"><div class="av">🧑‍✈️</div><div><b id="dName">Finding your driver…</b><div class="note" style="margin:2px 0" id="dCar"></div></div></div>
-<ol class="steps" id="steps"><li>Request received</li><li>Driver assigned</li><li>~5 min away — map unlocked</li><li>Driver is here</li><li>Trip complete</li></ol>
-<div class="sqp" id="tSum"></div>
-<button class="btn" id="advBtn" onclick="adv()">Simulate next step (demo)</button>
-<button class="btn alt" onclick="reset()">Back to booking</button>
-</section>
-</main></div><div id="toast" role="status"></div>
-<script src="config.js" onerror="window.SQUARE_APP_ID=''"></script>
+ <div class="card" id="book">
+  <div class="mapwrap"><div id="map" role="region" aria-label="Map"></div></div>
+  <main class="sheet">
+  <!-- BOOK -->
+  <section id="vBook">
+   <h2>Where to?</h2>
+   <div class="seg" role="tablist" aria-label="Ride type"><button id="mNow" class="on" type="button" onclick="setMode('now')">Ride now</button><button id="mLater" type="button" onclick="setMode('later')">Reserve</button><button id="mWeek" type="button" onclick="setMode('week')">Weekly</button></div>
+   <div id="weekBox" class="hide wk">
+     <div class="wkh"><b>Weekly work rides</b><span class="tag">Prepaid · <span class="pct">10</span>% off</span></div>
+     <div class="chips" id="wkN" role="group" aria-label="Rides per week"><button class="chip" type="button" data-n="3">3 rides</button><button class="chip on" type="button" data-n="5">5 rides</button><button class="chip" type="button" data-n="10">10 rides</button></div>
+     <label class="note" for="wkStart" style="display:block">Week starting &amp; daily pickup time</label><input class="t" type="datetime-local" id="wkStart">
+     <p class="note">Same pickup and destination each ride. The <span class="pct">10</span>% prepaid discount applies only when the pack is prepaid; rides paid one at a time are on the regular meter.</p>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm pri" type="button" onclick="prepay('pack'+S.wkN)">Prepay this pack</button><button class="btn sm out" type="button" onclick="showQR('pack'+S.wkN)">Scan to pay</button></div>
+     <label class="ck"><input type="checkbox" id="wkPaid"> <span>I’ve prepaid this pack (dispatch confirms it)</span></label>
+   </div>
+   <div id="laterBox" class="hide"><label class="note" for="when" style="display:block">Pickup date &amp; time</label><input class="t" type="datetime-local" id="when"></div>
+   <div class="chain">
+    <div class="field"><span class="dot"></span><input id="pick" aria-label="Pickup address" placeholder="Pickup (Falmouth / East Falmouth)" autocomplete="street-address"><button class="sm" type="button" onclick="gpsPick()">📍 My location</button></div>
+    <div id="stops"></div>
+    <button class="sm add" id="addStop" type="button" onclick="addStop()">＋ Add stop</button>
+    <div class="field"><span class="dot sq"></span><input id="drop" aria-label="Destination" placeholder="Destination" onkeydown="if(event.key==='Enter')findDrop()"><button class="sm" type="button" onclick="findDrop()">Find</button><button class="sm" type="button" onclick="gpsDrop()" aria-label="Use my location as destination">📍</button></div>
+   </div>
+   <div class="field"><span class="u">Trip miles</span><input id="mi" type="number" step="0.1" min="0" aria-label="Trip miles" placeholder="auto from map" oninput="calc()"></div>
+   <div class="ferrytag">⛴ Woods Hole ferry drop-off &amp; pickup for Martha’s Vineyard</div>
+   <p class="note" style="margin-top:4px">Falmouth, East Falmouth &amp; Woods Hole. Up to 3 stops — the meter runs straight through.</p>
+   <h3 class="lbl">Your ride</h3>
+   <div class="ride on" id="rStd" onclick="pickRide('std')" role="button" tabindex="0"><div class="ic">🚕</div><div><b>Standard taxi</b><small>Up to 4 riders · metered</small></div><div class="p">Town meter</div></div>
+   <div class="ride" id="rWav" onclick="pickRide('wav')" role="button" tabindex="0"><div class="ic">♿</div><div><b>Accessible request</b><small>Adds a wheelchair note for dispatch</small></div><div class="p">Note to dispatch</div></div>
+   <div class="estc"><button class="btn sm pri" type="button" onclick="getEst()">Get estimate</button><span id="estOut" class="estv" aria-live="polite"></span></div>
+   <h3 class="lbl">Rider discount eligibility</h3>
+   <div class="chips" id="disc"><button class="chip" type="button" data-k="Senior (60+)">Senior (60+)</button><button class="chip" type="button" data-k="Disability">Disability</button><button class="chip" type="button" data-k="Veteran">Veteran</button><button class="chip" type="button" data-k="Wheelchair accessible needed">Wheelchair needed</button></div>
+   <p class="note">Flags go to dispatch. Show your card to the driver for the Town 25% discount.</p>
+   <h3 class="lbl">Confirm by</h3>
+   <div class="seg" style="margin-top:0"><button id="cText" class="on" type="button" onclick="setConf('Text')">💬 Text</button><button id="cCall" type="button" onclick="setConf('Call')">📞 Call</button></div>
+   <input class="t" type="text" id="name" aria-label="Your name" placeholder="Your name" autocomplete="name"><input class="t" type="tel" id="phone" aria-label="Mobile number" placeholder="Mobile number" autocomplete="tel">
+   <label class="ck"><input type="checkbox" id="sms"> <span>Text me ride updates (message &amp; data rates may apply)</span></label>
+   <p class="note">Pay your driver by card or cash, or <a href="#pay" onclick="">pay online</a> when available.</p>
+   <button class="btn pri block" id="goBtn" type="button" onclick="book()"><span id="goTxt">Request ride</span></button>
+  </section>
+
+  <!-- INFO -->
+  <section id="vInfo" class="hide">
+   <h2>Ask Cape Island Taxi</h2>
+   <p class="note">Tap a question:</p>
+   <div class="chips" id="qa"></div><div id="ans" class="ans hide" role="status"></div>
+   <h3 class="lbl">Fares — Town of Falmouth tariff</h3>
+   <details class="faq" open><summary>How fares work</summary><div>All rides use the Town of Falmouth metered tariff approved by the Select Board. Tap <b>Get estimate</b> on the booking screen for a quick price — your final fare is by the meter (time, waiting and trunk items can add to it).</div></details>
+   <details class="faq"><summary>Senior &amp; disability discount</summary><div>The Town tariff provides a <b>25% discount</b> for holders of a Council on Aging senior card, MassRehab card, or MCB card. Show your card to the driver; the estimate shown is the full meter rate.</div></details>
+   <details class="faq"><summary>Out of town</summary><div>Trips leaving Falmouth are on the regular meter. No flat rates are permitted.</div></details>
+   <h3 class="lbl">Service</h3>
+   <details class="faq"><summary>Area &amp; hours</summary><div>Falmouth, East Falmouth and Woods Hole, including the ferry terminal. Falmouth taxicabs operate 24/7 under Town rules; reserve ahead for early-morning, late-night and ferry trips.</div></details>
+   <details class="faq"><summary>Ferries &amp; Martha’s Vineyard</summary><div>We drop off at the Woods Hole ferry terminal (Steamship Authority) for Martha’s Vineyard trips, and pick up arriving passengers at the ferry. Reserve ahead for a specific boat.</div></details>
+   <details class="faq"><summary>Weekly work rides (prepaid)</summary><div>Book 3, 5 or 10 rides a week on the same route. Prepaid weekly packs get <span class="pct">10</span>% off metered fares — <b>only when prepaid</b>. Rides paid one at a time are on the regular meter. This is a company offer, not a Town tariff.</div></details>
+   <details class="faq"><summary>Extra stops</summary><div>Tap “＋ Add stop” (up to 3). The fare continues on the meter through each stop; there is no separate stop fee.</div></details>
+   <details class="faq"><summary>Payment</summary><div>Pay your driver by card or cash. Online payment and prepaid packs by payment link or QR code are coming online soon.</div></details>
+   <h3 class="lbl">Contact</h3>
+   <div class="sqp"><div class="row"><span>Email</span><a href="mailto:falmouthmataxi@gmail.com">falmouthmataxi@gmail.com</a></div><div class="row"><span>Phone</span><span class="phoneTxt">Call/text number coming soon</span></div><div class="row"><span>Location</span><span>Falmouth, MA</span></div></div>
+   <button class="btn pri block" id="infoBack" type="button" onclick="hideInfo()">Book a ride</button>
+  </section>
+
+  <!-- TRIP -->
+  <section id="vTrip" class="hide">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="tTitle">Request received</h2><span class="eta" id="eta">Confirming</span></div>
+   <p class="note" id="tMsg"></p>
+   <ol class="steps" id="steps"><li class="done">Request received</li><li>Dispatch confirms by <span id="confBy">text</span></li><li>Driver on the way</li><li>Trip complete</li></ol>
+   <div class="sqp" id="tSum"></div>
+   <a class="btn out block" id="mailReq" href="#" style="margin-bottom:8px">✉ Email these details to dispatch</a>
+   <button class="btn pri block" type="button" onclick="resetBook()">Book another ride</button>
+  </section>
+  </main>
+ </div>
+</div></section>
+
+<section class="sec" id="packs"><div class="wrap">
+ <span class="kicker">Weekly ride packs</span>
+ <h2>Prepay your week. Save <span class="pct">10</span>%.</h2>
+ <p class="sub">Riding to work? Book 3, 5 or 10 rides a week on the same route and prepay for the pack. The discount is for prepaid packs only — everything else stays on the Town meter.</p>
+ <div class="packs">
+  <article class="pack"><div class="n">3<small>rides / week</small></div><span class="save"><span class="pct">10</span>% off when prepaid</span><ul><li>Same route each ride</li><li>Pick your daily pickup time</li><li>Part-time or hybrid schedules</li></ul><div class="acts"><button class="btn pri" data-prepay="pack3" type="button">Prepay 3-ride pack</button><button class="btn out sm" data-qr="pack3" type="button">Scan to pay</button><button class="btn sm out" type="button" onclick="pickPack(3)">Set up my route</button></div></article>
+  <article class="pack pop"><span class="badge">MOST POPULAR</span><div class="n">5<small>rides / week</small></div><span class="save"><span class="pct">10</span>% off when prepaid</span><ul><li>A ride to work each weekday</li><li>Same route, same time</li><li>Add stops for daycare or coffee</li></ul><div class="acts"><button class="btn pri" data-prepay="pack5" type="button">Prepay 5-ride pack</button><button class="btn out sm" data-qr="pack5" type="button">Scan to pay</button><button class="btn sm out" type="button" onclick="pickPack(5)">Set up my route</button></div></article>
+  <article class="pack"><div class="n">10<small>rides / week</small></div><span class="save"><span class="pct">10</span>% off when prepaid</span><ul><li>Round trips to and from work</li><li>Shift workers welcome</li><li>Best for daily commuters</li></ul><div class="acts"><button class="btn pri" data-prepay="pack10" type="button">Prepay 10-ride pack</button><button class="btn out sm" data-qr="pack10" type="button">Scan to pay</button><button class="btn sm out" type="button" onclick="pickPack(10)">Set up my route</button></div></article>
+ </div>
+ <p class="fine" id="payNote" aria-live="polite"></p>
+</div></section>
+
+<section class="sec" id="ferry" style="padding-top:10px"><div class="wrap split">
+ <div><span class="kicker">Woods Hole &amp; the islands</span><h2>Ferry drop-off and pickup</h2>
+ <p class="sub" style="margin-bottom:0">Heading to Martha’s Vineyard? We drop you at the Woods Hole terminal and meet arriving boats on the way back.</p>
+ <ul class="ticks"><li>Drop-off at the Steamship Authority terminal in Woods Hole</li><li>Pickup from arriving ferries — reserve ahead for a specific boat</li><li>Luggage, bikes and groceries welcome; trunk items can add to the meter</li><li>Add stops on the way: hotel, grocery, a friend</li></ul>
+ <div class="herobtns"><a class="btn pri" href="#book" onclick="goBook('later')">Reserve a ferry ride</a></div></div>
+ <div class="photo"><img src="assets/ferry-deck.webp" alt="Upper deck of a Martha’s Vineyard ferry with white benches and the harbor beyond" width="1200" height="795"></div>
+</div></section>
+
+<section class="sec" id="pay" style="background:var(--cream-2)"><div class="wrap">
+ <span class="kicker">Pay &amp; scan</span><h2>Scan to pay. Scan to book.</h2>
+ <p class="sub">Point your phone camera at a code to prepay a weekly pack or pay for a ride online. You can always pay your driver by card or cash.</p>
+ <div class="paygrid" id="payGrid"></div>
+ <p class="fine" id="payFine"></p>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+ <span class="kicker">Get in touch</span><h2>Cape Island Taxi</h2>
+ <div class="contact"><div><b>Email</b><a href="mailto:falmouthmataxi@gmail.com">falmouthmataxi@gmail.com</a></div><div><b>Phone</b><span class="phoneTxt">Call/text number coming soon</span></div><div><b>Service area</b>Falmouth · East Falmouth · Woods Hole, MA</div></div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="row2"><div>© <span id="yr"></span> Cape Island Taxi · Falmouth, MA · Fares follow the Town of Falmouth metered tariff.</div><div><a href="#top">Back to top</a> · <a href="#" onclick="showInfo();return false">Info &amp; FAQ</a></div></div>
+ <p>Photos via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Nobska_Light_Blue_Hour.jpg">Nobska Light Blue Hour</a> by Alex Sherwin (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Boats_in_Falmouth_Inner_Harbor.jpg">Boats in Falmouth Inner Harbor</a> by Chris Rycroft (<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Martha%27s_Vineyard_Ferry_deck_(14058061334).jpg">Martha’s Vineyard Ferry deck</a> by m01229 (<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>). Cropped, resized and color-overlaid. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+</div></footer>
+
+<dialog class="modal" id="qrDlg" aria-labelledby="qrTitle"><div class="mbody"><h2 id="qrTitle" style="font-size:24px">Scan to pay</h2><div id="qrBody"></div><p class="note" id="qrNote"></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn pri sm hide" id="qrOpen" target="_blank" rel="noopener">Open payment link</a><button class="btn out sm" type="button" onclick="document.getElementById('qrDlg').close()">Close</button></div></div></dialog>
+<div id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="assets/vendor/qrcode.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const $=id=>document.getElementById(id),S={mode:'now',pay:'Cash',conf:'Text',ride:'std',flags:new Set(),pc:null,dc:null,paid:false,step:0};
-const map=L.map('map',{zoomControl:false}).setView([41.5515,-70.6148],12);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-let mP,mD,line,mS=[];S.stops=[];
-function drawMap(){[mP,mD,line,...mS].forEach(m=>m&&map.removeLayer(m));mP=mD=line=null;mS=[];
- S.stops.forEach((st,i)=>{if(st.c)mS.push(L.marker(st.c,{icon:L.divIcon({className:'',html:`<div class="num">${i+1}</div>`,iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map).bindTooltip('Stop '+(i+1)))});
- if(S.pc)mP=L.circleMarker(S.pc,{radius:9,color:'#15803d',fillColor:'#22c55e',fillOpacity:1}).addTo(map).bindTooltip('Pickup');
- if(S.dc)mD=L.circleMarker(S.dc,{radius:9,color:'#d97706',fillColor:'#f59e0b',fillOpacity:1}).addTo(map).bindTooltip('Drop');
- if(S.pc&&S.dc){line=L.polyline(route(),{color:'#1d4ed8',weight:4,opacity:.8,dashArray:'8 6'}).addTo(map);map.fitBounds(line.getBounds(),{padding:[40,40]})}
- else if(S.pc||S.dc)map.setView(S.pc||S.dc,14)}
-const money=n=>'$'+n.toFixed(2);
-function est(){const m=parseFloat($('mi').value)||0;return 3+3.75*m} // tariff only — never altered by flags/points
-function calc(){$('estOut').textContent=''}
-function getEst(){const m=parseFloat($('mi').value)||0;if(!m)return toast('Add pickup & destination first');$('estOut').innerHTML=money(est())+' <small>est. · final by meter</small>'}
-function hav(a,b){const R=3958.8,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]),h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
-function route(){return [S.pc,...S.stops.filter(x=>x.c).map(x=>x.c),S.dc]}
-function auto(){drawMap();if(S.pc&&S.dc){const r=route();let d=0;for(let i=1;i<r.length;i++)d+=hav(r[i-1],r[i])*1.25;$('mi').value=d.toFixed(1);calc()}}
-function renderStops(){$('stops').innerHTML=S.stops.map((st,i)=>`<div class="field"><span class="num" style="width:18px;height:18px;font-size:10px">${i+1}</span><input aria-label="Stop ${i+1}" placeholder="Stop ${i+1}" value="${(st.v||'').replace(/"/g,'&quot;')}" oninput="S.stops[${i}].v=this.value;S.stops[${i}].c=null"><button class="sm" onclick="findStop(${i})">Find</button><button class="sm" onclick="gpsStop(${i})">📍</button><button class="stoprm" aria-label="Remove stop ${i+1}" onclick="rmStop(${i})">✕</button></div>`).join('');$('addStop').classList.toggle('hide',S.stops.length>=3)}
-function addStop(){if(S.stops.length>=3)return toast('Up to 3 stops');S.stops.push({v:'',c:null});renderStops()}
-function rmStop(i){S.stops.splice(i,1);renderStops();auto()}
-async function findStop(i){const q=(S.stops[i].v||'').trim();if(!q)return toast('Type the stop address');try{const c=await look(q);if(!c)return toast('Not found — enter miles manually');S.stops[i].c=c;auto();toast('Stop '+(i+1)+' found')}catch(e){toast('Lookup failed — enter miles')}}
-function gpsStop(i){geo(async c=>{S.stops[i].c=c;S.stops[i].v=await rev(c);renderStops();auto()})}
-async function rev(c){try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${c[0]}&lon=${c[1]}`);const j=await r.json();return j.display_name.split(',').slice(0,3).join(',')}catch(e){return c.map(x=>x.toFixed(5)).join(', ')}}
-function geo(cb){if(!navigator.geolocation)return toast('GPS not available');toast('Getting location…');navigator.geolocation.getCurrentPosition(p=>cb([p.coords.latitude,p.coords.longitude]),()=>toast('Location blocked — type address'),{enableHighAccuracy:true,timeout:10000})}
-function gpsPick(){geo(async c=>{S.pc=c;$('pick').value=await rev(c);auto()})}
-function gpsDrop(){geo(async c=>{S.dc=c;$('drop').value=await rev(c);auto()})}
-async function look(q){const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&viewbox=-70.75,41.65,-70.45,41.50&q='+encodeURIComponent(q+', Falmouth MA'));const j=await r.json();return j[0]?[+j[0].lat,+j[0].lon]:null}
-async function findDrop(){const q=$('drop').value.trim();if(!q)return toast('Type a destination');try{const c=await look(q);if(!c)return toast('Not found — enter miles manually');S.dc=c;
- if(!S.pc&&$('pick').value.trim()){S.pc=await look($('pick').value.trim())}auto();toast('Destination found')}catch(e){toast('Lookup failed — enter miles')}}
-$('pick').addEventListener('change',()=>{S.pc=null});
-function setMode(m){S.mode=m;$('mNow').classList.toggle('on',m=='now');$('mLater').classList.toggle('on',m=='later');$('mWeek').classList.toggle('on',m=='week');$('laterBox').classList.toggle('hide',m!='later');$('weekBox').classList.toggle('hide',m!='week');$('goTxt').textContent=m=='week'?(S.wkPaid?'Book prepaid week':'Book week (pay per ride)'):m=='later'?'Reserve ride':'Request ride'}
-S.wkN=5;S.wkPaid=false;document.querySelectorAll('#wkN .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#wkN .chip').forEach(x=>x.classList.toggle('on',x==b));S.wkN=+b.dataset.n;S.wkPaid=false;$('wkTag').textContent='';setMode('week')});
-function wkPrepay(){S.wkPaid=true;$('wkTag').textContent='✓ '+S.wkN+'-ride pack prepaid (demo) · 10% off applies';toast('Demo prepay — no card charged');setMode('week')}
-function setPay(p){S.pay=p;$('pCash').classList.toggle('on',p=='Cash');$('pCard').classList.toggle('on',p=='Card');$('sqBox').classList.toggle('hide',p!='Card');if(p=='Card')initSq()}
-function setConf(c){S.conf=c;$('cText').classList.toggle('on',c=='Text');$('cCall').classList.toggle('on',c=='Call')}
-function flag(k,on){on?S.flags.add(k):S.flags.delete(k);document.querySelectorAll('#disc .chip').forEach(b=>b.classList.toggle('on',S.flags.has(b.dataset.k)))}
-document.querySelectorAll('#disc .chip').forEach(b=>b.onclick=()=>{flag(b.dataset.k,!S.flags.has(b.dataset.k));if(b.dataset.k.startsWith('Wheel'))pickRide(S.flags.has(b.dataset.k)?'wav':'std',1)});
-function pickRide(r,noflag){S.ride=r;$('rStd').classList.toggle('on',r=='std');$('rWav').classList.toggle('on',r=='wav');if(!noflag)flag('Wheelchair accessible needed',r=='wav')}
-document.querySelectorAll('.ride').forEach(e=>e.onkeydown=k=>{if(k.key=='Enter')e.click()});
-// Square
-let sqCard=null,sqTried=false;
-async function initSq(){const id=window.SQUARE_APP_ID,loc=window.SQUARE_LOCATION_ID;if(!id||!loc||sqTried)return;sqTried=true;
- const s=document.createElement('script');s.src=window.SQUARE_ENV=='production'?'https://web.squarecdn.com/v1/square.js':'https://sandbox.web.squarecdn.com/v1/square.js';
- s.onload=async()=>{try{const p=window.Square.payments(id,loc);sqCard=await p.card();await sqCard.attach('#card-container');$('sqLive').classList.remove('hide');$('sqDemo').classList.add('hide')}catch(e){toast('Square init failed — demo mode')}};document.head.appendChild(s)}
-async function sqPay(){if(!sqCard)return;const r=await sqCard.tokenize();if(r.status=='OK'){S.token=r.token;S.paid='authorized';toast('Card authorized — charge happens on server')}else toast('Card error')}
-function simPaid(){S.paid=true;$('paidTag').textContent='✓ Demo paid';toast('Demo: card marked paid')}
-// points
-const P=()=>+localStorage.cit_points||0;function showPts(){$('pts').textContent=P()}showPts();
-$('ptsBtn').onclick=()=>toast(`You have ${P()} pts. Points redeem coming soon — not applied to fare.`);
-function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,2800)}
-// booking
-let T=null;const D=[['Mike R.','White Toyota Camry · CIT-1'],['Dana S.','Black Ford Escape · CIT-2']];
-function book(){if(!$('pick').value.trim()||!$('drop').value.trim())return toast('Add pickup and destination');if(!$('phone').value.trim())return toast('Add your mobile number');
- if(S.mode=='later'&&!$('when').value)return toast('Pick a reservation time');if(S.mode=='week'&&!$('wkStart').value)return toast('Pick week start & pickup time');
- T={id:'CIT-'+Date.now().toString().slice(-5),pick:$('pick').value,drop:$('drop').value,stops:S.stops.map(x=>x.v.trim()).filter(Boolean),mi:parseFloat($('mi').value)||0,est:est(),pay:S.pay,paid:S.paid,conf:S.conf,sms:$('sms').checked,flags:[...S.flags],when:S.mode=='later'?$('when').value:S.mode=='week'?$('wkStart').value:'ASAP',week:S.mode=='week'?{n:S.wkN,prepaid:S.wkPaid}:null,name:$('name').value,phone:$('phone').value};
- localStorage.cit_lastTrip=JSON.stringify(T);S.step=0;$('vBook').classList.add('hide');$('vTrip').classList.remove('hide');window.scrollTo(0,0);render();toast('Demo request saved — no real ride booked')}
-function render(){const st=S.step,li=$('steps').children;[...li].forEach((l,i)=>l.classList.toggle('done',i<=st));
- $('tTitle').textContent=li[Math.min(st,4)].textContent;$('eta').textContent=['ETA —','~12 min','~5 min','Here','Done'][st];
- $('dName').textContent=st>0?D[0][0]:'Finding your driver…';$('dCar').textContent=st>0?D[0][1]:'';
- $('lock').classList.toggle('hide',!(st<2));
- $('tSum').innerHTML=`<div class="row"><span>Trip</span><span>${T.id}</span></div><div class="row"><span>When</span><span>${T.when=='ASAP'?'Now':T.when.replace('T',' ')}</span></div><div class="row"><span>Pickup</span><span style="text-align:right">${T.pick}</span></div>${T.stops.map((x,i)=>`<div class="row"><span>Stop ${i+1}</span><span style="text-align:right">${x}</span></div>`).join('')}<div class="row"><span>Destination</span><span style="text-align:right">${T.drop}</span></div><div class="row"><span>Miles</span><span>${T.mi.toFixed(1)}</span></div><div class="row"><span>Fare</span><b>On the meter</b></div>${T.week?`<div class="row"><span>Weekly plan</span><span>${T.week.n} rides · ${T.week.prepaid?'prepaid · 10% off':'pay per ride · meter'}</span></div>`:''}<div class="row"><span>Payment</span><span>${T.pay}${T.pay=='Card'?(T.paid?' · paid (demo)':' · pay at pickup'):''}</span></div><div class="row"><span>Confirm by</span><span>${T.conf}${T.sms?' · SMS on':''}</span></div>${T.flags.length?`<div class="row"><span>Flags</span><span style="text-align:right">${T.flags.join(', ')}</span></div><p class="note">Discount eligibility is flagged for dispatch; estimate stays at the Town tariff.</p>`:''}<p class="note">Estimate only — final fare by meter${T.stops.length?' (meter runs through each stop)':''}.</p>`;
- $('advBtn').classList.toggle('hide',st>=4)}
-function adv(){if(S.step>=4)return;S.step++;if(S.step==4){const n=Math.round(T.est);localStorage.cit_points=P()+n;showPts();toast(`Trip complete — +${n} points (demo)`)}render()}
-let infoFrom='vBook';function showInfo(){if(!$('vInfo').classList.contains('hide'))return;infoFrom=$('vTrip').classList.contains('hide')?'vBook':'vTrip';$('infoBack').textContent=infoFrom=='vTrip'?'← Back to my trip':'Book a ride';['vBook','vTrip'].forEach(v=>$(v).classList.add('hide'));$('vInfo').classList.remove('hide');window.scrollTo(0,0)}
-function hideInfo(){$('vInfo').classList.add('hide');$(infoFrom).classList.remove('hide');window.scrollTo(0,0)}
-const QA=[['How is the fare calculated?','Fares follow the Town of Falmouth metered tariff. Tap Get estimate on the booking screen for a quick price; the final fare is by the meter.'],
-['Can I add a stop?','Yes — tap “＋ Add stop” for up to 3 stops. The meter keeps running through each stop; no separate stop fee.'],
-['Senior or disability discount?','Council on Aging senior card, MassRehab, or MCB card holders get the Town 25% discount. Present your card to the driver; the estimate shown is the full meter rate.'],
-['When does the map show?','The live driver map unlocks about 5 minutes before pickup.'],
-['Cash or card?','Choose cash or card when booking. Card readers are planned.'],
-['Woods Hole / ferry?','Yes — we drop off at and pick up from the Woods Hole ferry terminal for Martha’s Vineyard travel, on the meter.'],
-['Weekly work rides?','Book 3, 5 or 10 rides a week on the same route. Prepaid packs get 10% off metered fares (company sample offer). Pay-per-ride stays on the meter.'],
-['Hours?','Falmouth taxicab companies must operate 24/7 under town rules.'],
-['Out of town?','Regular meter — no flat rates are permitted.']];
-$('qa').innerHTML=QA.map((q,i)=>`<button class="chip" onclick="ask(${i})">${q[0]}</button>`).join('');
-function ask(i){$('ans').innerHTML='<b>'+QA[i][0]+'</b><br>'+QA[i][1];$('ans').classList.remove('hide');document.querySelectorAll('#qa .chip').forEach((b,j)=>b.classList.toggle('on',j==i))}
-function reset(){$('vInfo').classList.add('hide');$('vTrip').classList.add('hide');$('vBook').classList.remove('hide');$('lock').classList.add('hide')}
-calc();
-</script></body></html>
+<script src="app.js"></script>
+</body></html>
