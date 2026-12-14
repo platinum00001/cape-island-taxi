@@ -7,7 +7,7 @@ Static, no build step: `index.html` + `styles.css` + `app.js` + `config.js`. Nav
 
 ## What it does
 - Booking card with Leaflet/OpenStreetMap map, GPS "My location", Nominatim address lookup, up to 3 stops, Ride now / Reserve / Weekly modes.
-- **Get estimate** shows a dollar figure only (Town metered tariff; no formula or rates on screen). Final fare is by the meter.
+- **Fare estimator:** the rider enters pickup, optional stops and destination; addresses are geocoded with Nominatim and the distance is **road miles from the public OSRM server** (`router.project-osrm.org`), falling back to straight-line miles × 1.25 if OSRM is unavailable. If an address can't be found, the rider can type trip miles manually. Estimate = Town tariff on those miles (rates are in `app.js`, never shown on screen). A **Transportation insecurity discount (25% off)** checkbox shows the original crossed out and the discounted price. In Weekly mode it shows per-ride × rides; with "I've prepaid" the discounts stack — 25% first (if checked), then the prepaid 10%. Only dollar results are shown, with "Estimate only; final fare by meter." Example: 4.0 miles = $18.00, with 25% off $13.50.
 - Senior / disability / veteran / wheelchair flags go to dispatch only — they never change the estimate. Town 25% COA / MassRehab / MCB card discount is explained in Info.
 - Ferry drop-off & pickup for Martha's Vineyard messaging; Info & FAQ panel (returns to your request if opened mid-trip).
 - **Weekly prepaid packs** (3 / 5 / 10 rides per week, `WEEKLY_DISCOUNT_PCT` = 10% off, prepaid only).

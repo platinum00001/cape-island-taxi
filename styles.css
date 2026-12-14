@@ -132,3 +132,6 @@ dialog.modal::backdrop{background:rgba(15,31,61,.6)}
 .leaflet-container{font:inherit}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 #book,#packs,#ferry,#pay,#contact{scroll-margin-top:72px}
+.estp{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.estc{margin:10px 0 6px}#estOut .estv{font:600 34px Lora,Georgia,serif;color:var(--navy)}#estOut s.old{color:var(--mu);font-weight:500;font-size:22px;margin-right:4px}.per{color:var(--mu);font-size:14px}
+.estl{font-size:13.5px;color:var(--ok);font-weight:600;margin-top:3px}.estl b{color:var(--navy)}

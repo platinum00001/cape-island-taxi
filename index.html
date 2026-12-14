@@ -56,14 +56,19 @@
     <button class="sm add" id="addStop" type="button" onclick="addStop()">＋ Add stop</button>
     <div class="field"><span class="dot sq"></span><input id="drop" aria-label="Destination" placeholder="Destination" onkeydown="if(event.key==='Enter')findDrop()"><button class="sm" type="button" onclick="findDrop()">Find</button><button class="sm" type="button" onclick="gpsDrop()" aria-label="Use my location as destination">📍</button></div>
    </div>
-   <div class="field"><span class="u">Trip miles</span><input id="mi" type="number" step="0.1" min="0" aria-label="Trip miles" placeholder="auto from map" oninput="calc()"></div>
+   <div class="field"><span class="u">Trip miles</span><input id="mi" type="number" step="0.1" min="0" inputmode="decimal" aria-label="Trip miles" placeholder="auto, or type miles" oninput="miInput()"></div>
    <div class="ferrytag">⛴ Woods Hole ferry drop-off &amp; pickup for Martha’s Vineyard</div>
    <p class="note" style="margin-top:4px">Falmouth, East Falmouth &amp; Woods Hole. Up to 3 stops — the meter runs straight through.</p>
    <h3 class="lbl">Your ride</h3>
    <div class="ride on" id="rStd" onclick="pickRide('std')" role="button" tabindex="0"><div class="ic">🚕</div><div><b>Standard taxi</b><small>Up to 4 riders · metered</small></div><div class="p">Town meter</div></div>
    <div class="ride" id="rWav" onclick="pickRide('wav')" role="button" tabindex="0"><div class="ic">♿</div><div><b>Accessible request</b><small>Adds a wheelchair note for dispatch</small></div><div class="p">Note to dispatch</div></div>
-   <div class="estc"><button class="btn sm pri" type="button" onclick="getEst()">Get estimate</button><span id="estOut" class="estv" aria-live="polite"></span></div>
-   <h3 class="lbl">Rider discount eligibility</h3>
+   <h3 class="lbl">Fare estimate</h3>
+   <div class="estp">
+    <label class="ck" style="margin-top:0"><input type="checkbox" id="tiDisc" onchange="renderEst()"> <span><b>Transportation insecurity discount (25% off)</b></span></label>
+    <div class="estc"><button class="btn sm pri" id="estBtn" type="button" onclick="getEst()">Get estimate</button></div>
+    <div id="estOut" aria-live="polite"></div><p class="note" id="estNote"></p>
+   </div>
+   <h3 class="lbl">Rider flags for dispatch</h3>
    <div class="chips" id="disc"><button class="chip" type="button" data-k="Senior (60+)">Senior (60+)</button><button class="chip" type="button" data-k="Disability">Disability</button><button class="chip" type="button" data-k="Veteran">Veteran</button><button class="chip" type="button" data-k="Wheelchair accessible needed">Wheelchair needed</button></div>
    <p class="note">Flags go to dispatch. Show your card to the driver for the Town 25% discount.</p>
    <h3 class="lbl">Confirm by</h3>
@@ -82,6 +87,7 @@
    <h3 class="lbl">Fares — Town of Falmouth tariff</h3>
    <details class="faq" open><summary>How fares work</summary><div>All rides use the Town of Falmouth metered tariff approved by the Select Board. Tap <b>Get estimate</b> on the booking screen for a quick price — your final fare is by the meter (time, waiting and trunk items can add to it).</div></details>
    <details class="faq"><summary>Senior &amp; disability discount</summary><div>The Town tariff provides a <b>25% discount</b> for holders of a Council on Aging senior card, MassRehab card, or MCB card. Show your card to the driver; the estimate shown is the full meter rate.</div></details>
+   <details class="faq"><summary>Transportation insecurity discount</summary><div>In the fare estimator, tick <b>Transportation insecurity discount (25% off)</b> to see your estimate with 25% off. Estimates are a guide only; the final fare is by the meter.</div></details>
    <details class="faq"><summary>Out of town</summary><div>Trips leaving Falmouth are on the regular meter. No flat rates are permitted.</div></details>
    <h3 class="lbl">Service</h3>
    <details class="faq"><summary>Area &amp; hours</summary><div>Falmouth, East Falmouth and Woods Hole, including the ferry terminal. Falmouth taxicabs operate 24/7 under Town rules; reserve ahead for early-morning, late-night and ferry trips.</div></details>
