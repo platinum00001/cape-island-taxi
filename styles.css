@@ -174,4 +174,4 @@ dialog.modal::backdrop{background:rgba(11,37,69,.6)}
 @media(max-width:420px){.brand{font-size:17px;gap:8px}.brand img{width:36px;height:36px}.top .wrap{gap:8px}}
 @media(max-width:350px){.brand{font-size:15px}}
 @media(max-width:420px){.top .wrap{padding:0 12px}.nav{gap:2px}.nav button.lnk{padding:10px 6px}.nav .cta{padding:10px 12px}}
-@media(max-width:380px){.brand .wm{display:flex;flex-direction:column;line-height:1.05;font-size:14px}.brand{gap:7px}.brand img{width:34px;height:34px}.nav button.lnk{font-size:13.5px}}
+@media(max-width:480px){.brand .wm{display:flex;flex-direction:column;line-height:1.05;font-size:14px}.brand{gap:7px}.brand img{width:34px;height:34px}.nav button.lnk{font-size:13.5px}}
