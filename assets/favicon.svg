@@ -1,18 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cape Island Transport">
-  <!-- Cape Island Transport logo mark (navy & teal wave/road). Placeholder: replace this file with the official flyer logo when available. -->
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13315c"/><stop offset="1" stop-color="#0b2545"/></linearGradient>
-    <clipPath id="rr"><rect x="1" y="1" width="62" height="62" rx="15"/></clipPath>
-  </defs>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#bg)"/>
-  <g clip-path="url(#rr)">
-    <!-- road receding to the horizon -->
-    <path d="M27.5 25.5h9L51 63H13z" fill="#ffffff" opacity=".96"/>
-    <path d="M28.6 27.5h6.8L47.5 63h-31z" fill="#13315c"/>
-    <path d="M32 30.5v4.5M32 39.5v6M32 50.5v8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-    <!-- harbour waves -->
-    <path d="M1 47.5c5.2-4 10.3-4 15.5 0s10.3 4 15.5 0 10.3-4 15.5 0 10.3 4 15.5 0V64H1z" fill="#0d9488"/>
-    <path d="M1 54.5c5.2-3.4 10.3-3.4 15.5 0s10.3 3.4 15.5 0 10.3-3.4 15.5 0 10.3 3.4 15.5 0V64H1z" fill="#0ea5a4" opacity=".85"/>
-    <path d="M1 47.5c5.2-4 10.3-4 15.5 0s10.3 4 15.5 0 10.3-4 15.5 0 10.3 4 15.5 0" fill="none" stroke="#7fe3dc" stroke-width="1.4" opacity=".9"/>
+  <!-- Cape Island Transport logo: navy square (#0b2545), white stylized wave sweeping over a curved road, teal accent wave. Placeholder until the official flyer logo file is provided. -->
+  <defs><clipPath id="sq"><rect width="64" height="64" rx="10"/></clipPath></defs>
+  <rect width="64" height="64" rx="10" fill="#0b2545"/>
+  <g clip-path="url(#sq)">
+    <path d="M10 66 C 14 50, 26 43, 34 33 C 40 25.5, 42 17, 40 8" fill="none" stroke="#ffffff" stroke-width="15"/>
+    <path d="M10 66 C 14 50, 26 43, 34 33 C 40 25.5, 42 17, 40 8" fill="none" stroke="#0b2545" stroke-width="9"/>
+    <path d="M10.5 63 C 14 51, 25 44.5, 33 34.5 C 39 27, 41 19, 40 10" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="5.5 4" stroke-linecap="round"/>
+    <path d="M-2 40 C 9 30, 19 31, 27 38.5 C 33 44, 41 44.5, 49 38.5 C 55 34, 60 30, 66 31 L 66 42 C 60 41, 55 44.5, 49 48.5 C 41 54.5, 32 54, 26 48 C 18.5 41, 9 40.5, -2 50 Z" fill="#ffffff"/>
+    <path d="M-2 53.5 C 9 45.5, 18.5 46, 26 52.5 C 33 58.5, 42 58.5, 50 52.5 C 56 48, 61 45.5, 66 46.5 L 66 52 C 61 51, 56 53.5, 50 58 C 42 64, 33 64, 26 58 C 18.5 51.5, 9 51, -2 59 Z" fill="#0ea5a4"/>
   </g>
 </svg>
