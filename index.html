@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cape Island Taxi — Falmouth, East Falmouth &amp; Woods Hole rides</title>
-<meta name="description" content="Cape Island Taxi: local taxi service in Falmouth, East Falmouth and Woods Hole, MA. Book a ride, add stops, ferry drop-off and pickup for Martha’s Vineyard, and prepaid weekly ride packs.">
-<meta name="theme-color" content="#012555">
+<title>Cape Island Transport — Falmouth, East Falmouth &amp; Woods Hole rides</title>
+<meta name="description" content="Cape Island Transport: local taxi service in Falmouth, East Falmouth and Woods Hole, MA. Book a ride, add stops, ferry drop-off and pickup for Martha’s Vineyard, and prepaid weekly ride packs.">
+<meta name="theme-color" content="#0b2545">
 <link rel="canonical" href="https://platinum00001.github.io/cape-island-taxi/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Cape Island Taxi"><meta property="og:title" content="Cape Island Taxi — Falmouth &amp; Woods Hole rides">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cape Island Transport"><meta property="og:title" content="Cape Island Transport — Falmouth &amp; Woods Hole rides">
 <meta property="og:description" content="Book a local taxi, ferry drop-off and pickup for Martha’s Vineyard, and prepaid weekly ride packs.">
 <meta property="og:url" content="https://platinum00001.github.io/cape-island-taxi/"><meta property="og:image" content="https://platinum00001.github.io/cape-island-taxi/assets/og-image.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://platinum00001.github.io/cape-island-taxi/assets/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TaxiService","name":"Cape Island Taxi","areaServed":["Falmouth, MA","East Falmouth, MA","Woods Hole, MA"],"email":"falmouthmataxi@gmail.com","url":"https://platinum00001.github.io/cape-island-taxi/","image":"https://platinum00001.github.io/cape-island-taxi/assets/og-image.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TaxiService","name":"Cape Island Transport","areaServed":["Falmouth, MA","East Falmouth, MA","Woods Hole, MA"],"telephone":"+17742475263","email":"falmouthmataxi@gmail.com","url":"https://platinum00001.github.io/cape-island-taxi/","image":"https://platinum00001.github.io/cape-island-taxi/assets/og-image.jpg"}</script>
 </head><body>
 <header class="top"><div class="wrap">
- <a class="brand" href="#top" aria-label="Cape Island Taxi home"><img src="assets/icon-192.png" alt="" width="34" height="34"><span>Cape Island <b>Taxi</b></span></a>
+ <a class="brand" href="#top" aria-label="Cape Island Transport home"><!-- Logo: assets/logo.svg (placeholder wave/road mark). Swap in the official flyer logo by replacing that file. --><img src="assets/logo.svg" alt="" width="42" height="42"><span class="wm"><span>Cape Island</span> <b>Transport</b></span></a>
  <nav class="nav" aria-label="Main">
   <a class="opt" href="#packs">Weekly packs</a><a class="opt" href="#ferry">Ferry</a><a class="opt" href="#pay">Pay online</a>
   <button class="lnk" id="infoBtn" type="button" onclick="showInfo()">Info &amp; FAQ</button>
@@ -81,7 +81,7 @@
 
   <!-- INFO -->
   <section id="vInfo" class="hide">
-   <h2>Ask Cape Island Taxi</h2>
+   <h2>Ask Cape Island Transport</h2>
    <p class="note">Tap a question:</p>
    <div class="chips" id="qa"></div><div id="ans" class="ans hide" role="status"></div>
    <h3 class="lbl">Fares — Town of Falmouth tariff</h3>
@@ -96,7 +96,7 @@
    <details class="faq"><summary>Extra stops</summary><div>Tap “＋ Add stop” (up to 3). The fare continues on the meter through each stop; there is no separate stop fee.</div></details>
    <details class="faq"><summary>Payment</summary><div>Pay your driver by card or cash. Online payment and prepaid packs by payment link or QR code are coming online soon.</div></details>
    <h3 class="lbl">Contact</h3>
-   <div class="sqp"><div class="row"><span>Email</span><a href="mailto:falmouthmataxi@gmail.com">falmouthmataxi@gmail.com</a></div><div class="row"><span>Phone</span><span class="phoneTxt">Call/text number coming soon</span></div><div class="row"><span>Location</span><span>Falmouth, MA</span></div></div>
+   <div class="sqp"><div class="row"><span>Email</span><a href="mailto:falmouthmataxi@gmail.com">falmouthmataxi@gmail.com</a></div><div class="row"><span>Phone</span><span class="phoneTxt"><a href="tel:+17742475263">(774) 247-5263</a></span></div><div class="row"><span>Location</span><span>Falmouth, MA</span></div></div>
    <button class="btn pri block" id="infoBack" type="button" onclick="hideInfo()">Book a ride</button>
   </section>
 
@@ -141,12 +141,12 @@
 </div></section>
 
 <section class="band" id="contact"><div class="wrap">
- <span class="kicker">Get in touch</span><h2>Cape Island Taxi</h2>
- <div class="contact"><div><b>Email</b><a href="mailto:falmouthmataxi@gmail.com">falmouthmataxi@gmail.com</a></div><div><b>Phone</b><span class="phoneTxt">Call/text number coming soon</span></div><div><b>Service area</b>Falmouth · East Falmouth · Woods Hole, MA</div></div>
+ <span class="kicker">Get in touch</span><h2>Cape Island Transport</h2>
+ <div class="contact"><div><b>Email</b><a href="mailto:falmouthmataxi@gmail.com">falmouthmataxi@gmail.com</a></div><div><b>Phone</b><span class="phoneTxt"><a href="tel:+17742475263">(774) 247-5263</a></span></div><div><b>Service area</b>Falmouth · East Falmouth · Woods Hole, MA</div></div>
 </div></section>
 
 <footer><div class="wrap">
- <div class="row2"><div>© <span id="yr"></span> Cape Island Taxi · Falmouth, MA · Fares follow the Town of Falmouth metered tariff.</div><div><a href="#top">Back to top</a> · <a href="#" onclick="showInfo();return false">Info &amp; FAQ</a></div></div>
+ <div class="row2"><div>© <span id="yr"></span> Cape Island Transport · Falmouth, MA · Fares follow the Town of Falmouth metered tariff.</div><div><a href="#top">Back to top</a> · <a href="#" onclick="showInfo();return false">Info &amp; FAQ</a></div></div>
  <p>Photos via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Nobska_Light_Blue_Hour.jpg">Nobska Light Blue Hour</a> by Alex Sherwin (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Boats_in_Falmouth_Inner_Harbor.jpg">Boats in Falmouth Inner Harbor</a> by Chris Rycroft (<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Martha%27s_Vineyard_Ferry_deck_(14058061334).jpg">Martha’s Vineyard Ferry deck</a> by m01229 (<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>). Cropped, resized and color-overlaid. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
 </div></footer>
 

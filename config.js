@@ -1,4 +1,4 @@
-// Cape Island Taxi — public site settings. This file is committed and safe to publish:
+// Cape Island Transport — public site settings. This file is committed and safe to publish:
 // Square *payment links* are public URLs. NEVER put Square access tokens, secrets or API keys here.
 //
 // To turn on online payment, paste each Square payment link (https://square.link/u/... or
@@ -12,6 +12,6 @@ window.CIT_CONFIG = {
   },
   SITE_URL: 'https://platinum00001.github.io/cape-island-taxi/', // used for the "Scan to book" QR; change when a custom domain is live
   EMAIL: 'falmouthmataxi@gmail.com',
-  PHONE: '',                // leave empty until the business number is ready (shows "coming soon")
+  PHONE: '(774) 247-5263',  // shown as a tap-to-call link (tel:+17742475263)
   WEEKLY_DISCOUNT_PCT: 10   // prepaid weekly packs only
 };

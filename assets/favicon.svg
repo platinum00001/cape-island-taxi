@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#012555"/><path d="M72 30a30 30 0 1 0 0 40" fill="none" stroke="#B58D4F" stroke-width="8" stroke-linecap="round"/><rect x="42" y="45" width="22" height="10" rx="3" fill="#B58D4F"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cape Island Transport">
+  <!-- Cape Island Transport logo mark (navy & teal wave/road). Placeholder: replace this file with the official flyer logo when available. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13315c"/><stop offset="1" stop-color="#0b2545"/></linearGradient>
+    <clipPath id="rr"><rect x="1" y="1" width="62" height="62" rx="15"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#bg)"/>
+  <g clip-path="url(#rr)">
+    <!-- road receding to the horizon -->
+    <path d="M27.5 25.5h9L51 63H13z" fill="#ffffff" opacity=".96"/>
+    <path d="M28.6 27.5h6.8L47.5 63h-31z" fill="#13315c"/>
+    <path d="M32 30.5v4.5M32 39.5v6M32 50.5v8" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- harbour waves -->
+    <path d="M1 47.5c5.2-4 10.3-4 15.5 0s10.3 4 15.5 0 10.3-4 15.5 0 10.3 4 15.5 0V64H1z" fill="#0d9488"/>
+    <path d="M1 54.5c5.2-3.4 10.3-3.4 15.5 0s10.3 3.4 15.5 0 10.3-3.4 15.5 0 10.3 3.4 15.5 0V64H1z" fill="#0ea5a4" opacity=".85"/>
+    <path d="M1 47.5c5.2-4 10.3-4 15.5 0s10.3 4 15.5 0 10.3-4 15.5 0 10.3 4 15.5 0" fill="none" stroke="#7fe3dc" stroke-width="1.4" opacity=".9"/>
+  </g>
+</svg>

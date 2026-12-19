@@ -1,9 +1,9 @@
-# Cape Island Taxi
+# Cape Island Transport
 
-Booking site for **Cape Island Taxi** — local taxi service in Falmouth, East Falmouth and Woods Hole, MA.
+Booking site for **Cape Island Transport** — local taxi service in Falmouth, East Falmouth and Woods Hole, MA.
 Live: https://platinum00001.github.io/cape-island-taxi/ (GitHub Pages, `main` branch, repo root). Contact: falmouthmataxi@gmail.com.
 
-Static, no build step: `index.html` + `styles.css` + `app.js` + `config.js`. Navy & cream design (navy #012555, gold #B58D4F, cream #FDF8F1; Lora + Inter), mobile-first, with a two-column hero + booking card on desktop.
+Static, no build step: `index.html` + `styles.css` + `app.js` + `config.js`. Clean white design with navy (#0b2545 / #13315c) and teal (#0d9488 / #0ea5a4) accents on white / off-white #f6f9fb surfaces; Plus Jakarta Sans + Inter, mobile-first, with a two-column hero + booking card on desktop.
 
 ## What it does
 - Booking card with Leaflet/OpenStreetMap map, GPS "My location", Nominatim address lookup, up to 3 stops, Ride now / Reserve / Weekly modes.
@@ -52,4 +52,17 @@ The hero and social images are adaptations of a CC BY-SA 4.0 photo and carry the
 `python3 -m http.server` and open http://localhost:8000.
 
 ## Not wired yet
-Booking backend / dispatch, SMS and calls, a business phone number (the page says "Call/text number coming soon"), live Square links, custom domain.
+Booking backend / dispatch, SMS and calls, live Square links, custom domain.
+
+## Rebrand: Cape Island Transport (2026-12-18)
+- Brand renamed to **Cape Island Transport**. The repo name and URL (cape-island-taxi) are unchanged so existing links and QR codes keep working.
+- Phone: **(774) 247-5263**, tap-to-call tel:+17742475263. Set in config.js (PHONE) and in the page markup.
+- Design: clean white / off-white (#f6f9fb) surfaces, navy and teal accents, Plus Jakarta Sans headings.
+
+### Logo
+The header uses `assets/logo.svg`, a placeholder navy & teal wave/road mark (no official flyer logo file was available).
+To use the official logo:
+- **SVG:** save it as `assets/logo.svg`, replacing the placeholder. The header picks it up.
+- **PNG:** save it as assets/logo.png and change the header image src in index.html from `assets/logo.svg` to assets/logo.png.
+
+The favicon (assets/favicon.svg, assets/favicon-32.png), assets/apple-touch-icon.png and assets/icon-192.png / icon-512.png are rendered from the same mark; regenerate them if the logo changes.

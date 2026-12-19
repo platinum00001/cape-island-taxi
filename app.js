@@ -1,5 +1,5 @@
-/* Cape Island Taxi — front-end app. Settings come from config.js (window.CIT_CONFIG); safe defaults below. */
-const DEF={SQUARE_LINKS:{pack3:'',pack5:'',pack10:'',payRide:''},SITE_URL:'https://platinum00001.github.io/cape-island-taxi/',EMAIL:'falmouthmataxi@gmail.com',PHONE:'',WEEKLY_DISCOUNT_PCT:10};
+/* Cape Island Transport — front-end app. Settings come from config.js (window.CIT_CONFIG); safe defaults below. */
+const DEF={SQUARE_LINKS:{pack3:'',pack5:'',pack10:'',payRide:''},SITE_URL:'https://platinum00001.github.io/cape-island-taxi/',EMAIL:'falmouthmataxi@gmail.com',PHONE:'(774) 247-5263',WEEKLY_DISCOUNT_PCT:10};
 const U=window.CIT_CONFIG||{};
 const C=Object.assign({},DEF,U,{SQUARE_LINKS:Object.assign({},DEF.SQUARE_LINKS,U.SQUARE_LINKS||{})});
 const okLink=k=>{const v=String(C.SQUARE_LINKS[k]||'').trim();return /^https:\/\/[^\s]+$/i.test(v)?v:''};
@@ -9,7 +9,8 @@ const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<
 const S={miKind:null,est:null,estText:'',mode:'now',conf:'Text',ride:'std',flags:new Set(),pc:null,dc:null,stops:[],wkN:5};
 document.querySelectorAll('.pct').forEach(e=>e.textContent=C.WEEKLY_DISCOUNT_PCT);
 $('yr').textContent=new Date().getFullYear();
-if(C.PHONE)document.querySelectorAll('.phoneTxt').forEach(e=>e.innerHTML='<a href="tel:'+esc(C.PHONE.replace(/[^+\d]/g,''))+'">'+esc(C.PHONE)+'</a>');
+const telHref=p=>{const d=String(p).replace(/[^\d]/g,'');return 'tel:'+(d.length==10?'+1'+d:'+'+d)};
+if(C.PHONE)document.querySelectorAll('.phoneTxt').forEach(e=>e.innerHTML='<a href="tel:'+esc(telHref(C.PHONE).slice(4))+'">'+esc(C.PHONE)+'</a>');
 
 /* ---------- map ---------- */
 const map=L.map('map',{zoomControl:false,scrollWheelZoom:false}).setView([41.5515,-70.6148],12);
@@ -18,9 +19,9 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,att
 let mP,mD,line,mS=[];
 function drawMap(){[mP,mD,line,...mS].forEach(m=>m&&map.removeLayer(m));mP=mD=line=null;mS=[];
  S.stops.forEach((st,i)=>{if(st.c)mS.push(L.marker(st.c,{icon:L.divIcon({className:'',html:'<div class="num">'+(i+1)+'</div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map).bindTooltip('Stop '+(i+1)))});
- if(S.pc)mP=L.circleMarker(S.pc,{radius:9,color:'#fff',weight:3,fillColor:'#012555',fillOpacity:1}).addTo(map).bindTooltip('Pickup');
- if(S.dc)mD=L.circleMarker(S.dc,{radius:9,color:'#fff',weight:3,fillColor:'#B58D4F',fillOpacity:1}).addTo(map).bindTooltip('Destination');
- if(S.pc&&S.dc){line=L.polyline(route(),{color:'#012555',weight:4,opacity:.85,dashArray:'8 6'}).addTo(map);map.fitBounds(line.getBounds(),{padding:[40,40]})}
+ if(S.pc)mP=L.circleMarker(S.pc,{radius:9,color:'#fff',weight:3,fillColor:'#0b2545',fillOpacity:1}).addTo(map).bindTooltip('Pickup');
+ if(S.dc)mD=L.circleMarker(S.dc,{radius:9,color:'#fff',weight:3,fillColor:'#0d9488',fillOpacity:1}).addTo(map).bindTooltip('Destination');
+ if(S.pc&&S.dc){line=L.polyline(route(),{color:'#0d9488',weight:4,opacity:.85,dashArray:'8 6'}).addTo(map);map.fitBounds(line.getBounds(),{padding:[40,40]})}
  else if(S.pc||S.dc)map.setView(S.pc||S.dc,14)}
 setTimeout(()=>map.invalidateSize(),300);
 
@@ -101,7 +102,7 @@ function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTime
 
 /* ---------- Square payment links + QR ---------- */
 function prepay(k){const l=okLink(k);if(!l){$('payNote').textContent=SOON;toast(SOON);return}window.open(l,'_blank','noopener')}
-function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true}).replace(/fill="black"/g,'fill="#012555"')}
+function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true}).replace(/fill="black"/g,'fill="#0b2545"')}
 function showQR(k){const l=k=='book'?C.SITE_URL:okLink(k),d=$('qrDlg');
  $('qrTitle').textContent=k=='book'?'Scan to book':'Scan to pay — '+LBL[k];
  $('qrBody').innerHTML=l?'<div class="qrbox">'+qrSvg(l)+'</div>':'<div class="qrbox soon" style="max-width:260px;margin:14px auto;aspect-ratio:auto;min-height:120px">'+SOON+'</div>';
@@ -127,7 +128,7 @@ function book(){if(!$('pick').value.trim()||!$('drop').value.trim())return toast
 function renderTrip(){const w=T.when=='ASAP'?'As soon as possible':T.when.replace('T',' ');
  $('confBy').textContent=T.conf.toLowerCase();$('tMsg').textContent='We’ll '+T.conf.toLowerCase()+' you at '+T.phone+' to confirm your ride.';
  $('tSum').innerHTML='<div class="row"><span>Request</span><span>'+esc(T.id)+'</span></div><div class="row"><span>When</span><span>'+esc(w)+'</span></div><div class="row"><span>Pickup</span><span style="text-align:right">'+esc(T.pick)+'</span></div>'+T.stops.map((x,i)=>'<div class="row"><span>Stop '+(i+1)+'</span><span style="text-align:right">'+esc(x)+'</span></div>').join('')+'<div class="row"><span>Destination</span><span style="text-align:right">'+esc(T.drop)+'</span></div><div class="row"><span>Fare</span><b>Town meter</b></div>'+(T.week?'<div class="row"><span>Weekly plan</span><span>'+T.week.n+' rides · '+(T.week.prepaid?'prepaid · '+C.WEEKLY_DISCOUNT_PCT+'% off':'pay per ride · meter')+'</span></div>':'')+'<div class="row"><span>Payment</span><span>Driver · card or cash</span></div>'+(T.ti?'<div class="row"><span>Discount</span><span style="text-align:right">Transportation insecurity (25% off)</span></div>':'')+(T.estText?'<div class="row"><span>Estimate</span><span style="text-align:right">'+esc(T.estText)+'</span></div>':'')+(T.flags.length?'<div class="row"><span>Rider flags</span><span style="text-align:right">'+esc(T.flags.join(', '))+'</span></div><p class="note">Discount eligibility goes to dispatch; show your card to the driver.</p>':'')+'<p class="note">Final fare is by the meter'+(T.stops.length?' and runs through each stop':'')+'.</p>';
- const body=['Cape Island Taxi ride request '+T.id,'Name: '+T.name,'Phone: '+T.phone+' (confirm by '+T.conf+')','When: '+w,'Pickup: '+T.pick,...T.stops.map((x,i)=>'Stop '+(i+1)+': '+x),'Destination: '+T.drop,T.week?'Weekly pack: '+T.week.n+' rides, '+(T.week.prepaid?'prepaid':'pay per ride'):'',T.ti?'Transportation insecurity discount (25% off) selected':'',T.estText?'Estimate: '+T.estText+' (final fare by meter)':'',T.flags.length?'Flags: '+T.flags.join(', '):''].filter(Boolean).join('\n');
+ const body=['Cape Island Transport ride request '+T.id,'Name: '+T.name,'Phone: '+T.phone+' (confirm by '+T.conf+')','When: '+w,'Pickup: '+T.pick,...T.stops.map((x,i)=>'Stop '+(i+1)+': '+x),'Destination: '+T.drop,T.week?'Weekly pack: '+T.week.n+' rides, '+(T.week.prepaid?'prepaid':'pay per ride'):'',T.ti?'Transportation insecurity discount (25% off) selected':'',T.estText?'Estimate: '+T.estText+' (final fare by meter)':'',T.flags.length?'Flags: '+T.flags.join(', '):''].filter(Boolean).join('\n');
  $('mailReq').href='mailto:'+C.EMAIL+'?subject='+encodeURIComponent('Ride request '+T.id)+'&body='+encodeURIComponent(body)}
 function resetBook(){$('vTrip').classList.add('hide');$('vInfo').classList.add('hide');$('vBook').classList.remove('hide')}
 
